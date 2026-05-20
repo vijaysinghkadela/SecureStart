@@ -1,0 +1,52 @@
+{
+  "name": "Monthly Health Check",
+  "nodes": [
+    {
+      "id": "cron-trigger",
+      "name": "Monthly Trigger",
+      "type": "n8n-nodes-base.cron",
+      "typeVersion": 1,
+      "position": [250, 300],
+      "parameters": {
+        "triggerTimes": {
+          "item": [{ "mode": "everyMonth", "hour": 10, "minute": 0, "day": 1 }]
+        }
+      }
+    },
+    {
+      "id": "http-request",
+      "name": "Generate Report",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [450, 300],
+      "parameters": {
+        "url": "={{ $env.APP_URL }}/api/reports/generate",
+        "options": {},
+        "method": "POST",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            { "name": "assessmentId", "value": "={{ $json.assessment_id }}" },
+            { "name": "type", "value": "monthly-check" }
+          ]
+        }
+      }
+    },
+    {
+      "id": "email-send",
+      "name": "Email Report",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 1,
+      "position": [650, 300],
+      "parameters": {
+        "toEmail": "={{ $json.contact_email }}",
+        "subject": "SecureStart — Monthly Security Check",
+        "text": "Dear {{ $json.contact_person }},\n\nYour monthly security health check is attached.\n\nManglam Technical Agency\nUDYAM-RJ-15-0094091"
+      }
+    }
+  ],
+  "connections": {
+    "Monthly Trigger": { "main": [[{ "node": "Generate Report", "type": "main", "index": 0 }]] },
+    "Generate Report": { "main": [[{ "node": "Email Report", "type": "main", "index": 0 }]] }
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "name": "Retest Reminder",
+  "nodes": [
+    {
+      "id": "cron-trigger",
+      "name": "Weekly Trigger",
+      "type": "n8n-nodes-base.cron",
+      "typeVersion": 1,
+      "position": [250, 300],
+      "parameters": {
+        "triggerTimes": {
+          "item": [{ "mode": "everyWeek", "hour": 9, "minute": 0, "weekdays": [1] }]
+        }
+      }
+    },
+    {
+      "id": "http-request",
+      "name": "Fetch Assessments Due",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [450, 300],
+      "parameters": {
+        "url": "={{ $env.APP_URL }}/api/assessments?next_review_date_before={{ $now.plus(30).format('YYYY-MM-DD') }}",
+        "options": {},
+        "method": "GET",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpQueryAuth"
+      }
+    },
+    {
+      "id": "email-send",
+      "name": "Send Reminder Email",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 1,
+      "position": [650, 300],
+      "parameters": {
+        "fromEmail": "noreply@manglamtechnicalagency.com",
+        "toEmail": "={{ $json.contact_email }}",
+        "subject": "SecureStart — Upcoming Security Review",
+        "text": "Dear {{ $json.contact_person }},\n\nYour next security review is due on {{ $json.next_review_date }}. Please contact MTA to schedule.\n\nManglam Technical Agency\nUDYAM-RJ-15-0094091"
+      }
+    }
+  ],
+  "connections": {
+    "Weekly Trigger": { "main": [[{ "node": "Fetch Assessments Due", "type": "main", "index": 0 }]] },
+    "Fetch Assessments Due": { "main": [[{ "node": "Send Reminder Email", "type": "main", "index": 0 }]] }
+  }
+}

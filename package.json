@@ -1,0 +1,43 @@
+{
+  "name": "securestart",
+  "version": "1.0.0",
+  "private": true,
+  "description": "SecureStart — Cybersecurity Starter Platform for Small Businesses",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "typecheck": "tsc --noEmit",
+    "db:migrate": "supabase db push",
+    "db:seed": "psql $DATABASE_URL -f supabase/seed.sql",
+    "db:reset": "supabase db reset"
+  },
+  "dependencies": {
+    "next": "^15.2.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "typescript": "^5.7.0",
+    "@supabase/supabase-js": "^2.49.0",
+    "@supabase/ssr": "^0.6.0",
+    "docx": "^9.0.0",
+    "file-saver": "^2.0.5",
+    "lucide-react": "^0.475.0",
+    "recharts": "^2.15.0",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "tailwind-merge": "^3.0.0",
+    "zod": "^3.24.0",
+    "date-fns": "^4.1.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.1.0",
+    "tailwindcss": "^4.1.0",
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "postcss": "^8.5.0",
+    "eslint": "^9.0.0",
+    "eslint-config-next": "^15.2.0"
+  }
+}

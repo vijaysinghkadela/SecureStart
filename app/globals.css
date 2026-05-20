@@ -1,0 +1,22 @@
+@import "tailwindcss";
+
+@theme {
+  --color-mta-red: #6B1A1A;
+  --color-mta-red-dark: #4e1313;
+  --color-mta-red-light: #f5eaea;
+  --color-mta-black: #000000;
+  --color-mta-white: #ffffff;
+  --font-sans: var(--font-inter);
+}
+
+@layer base {
+  body {
+    @apply antialiased text-gray-900 bg-gray-50;
+  }
+}
+
+@layer utilities {
+  .scrollbar-thin {
+    scrollbar-width: thin;
+  }
+}

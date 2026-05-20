@@ -1,0 +1,55 @@
+{
+  "name": "Post-Assessment Upsell",
+  "nodes": [
+    {
+      "id": "webhook-trigger",
+      "name": "Assessment Completed Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1,
+      "position": [250, 300],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "upsell-assessment",
+        "options": {}
+      }
+    },
+    {
+      "id": "if-node",
+      "name": "Check Posture",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 1,
+      "position": [450, 300],
+      "parameters": {
+        "conditions": {
+          "string": [
+            {
+              "value1": "={{ $json.overall_posture }}",
+              "operation": "equal",
+              "value2": "red"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "create-task",
+      "name": "Create Upsell Task",
+      "type": "n8n-nodes-base.createRecord",
+      "typeVersion": 1,
+      "position": [650, 200],
+      "parameters": {
+        "resource": "Task",
+        "data": {
+          "title": "={{ 'Upsell Opportunity — ' + $json.business_name }}",
+          "description": "Post-assessment (RED posture) upsell: propose monitoring retainer",
+          "status": "open",
+          "priority": "high"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Assessment Completed Webhook": { "main": [[{ "node": "Check Posture", "type": "main", "index": 0 }]] },
+    "Check Posture": { "main": [[{ "node": "Create Upsell Task", "type": "main", "index": 0 }]] }
+  }
+}
